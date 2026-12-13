@@ -8,4 +8,5 @@ set -eu
 [ "$(add -2 3)" = 1 ] || { echo "add with negative first operand failed"; exit 1; }
 [ "$(add 2 -3)" = -1 ] || { echo "add with negative second operand failed"; exit 1; }
 [ "$(add -2 -3)" = -5 ] || { echo "add of two negatives failed"; exit 1; }
+[ "$(mul 4 5)" = 20 ] || { echo "mul of 4 and 5 failed"; exit 1; }
 echo "all tests passed"
