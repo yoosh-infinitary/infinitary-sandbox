@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 # Tiny calculator used only for the Infinitary test.
-add() { echo $(( $1 + $2 )); }
-mul() { echo $(( $1 * $2 )); }
+add() { [ $# -ge 2 ] || { echo 0; return; }; echo $(( $1 + $2 )); }
+mul() { [ $# -ge 2 ] || { echo 0; return; }; echo $(( $1 * $2 )); }
