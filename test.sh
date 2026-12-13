@@ -2,4 +2,10 @@
 set -eu
 . ./calc.sh
 [ "$(add 2 3)" = 5 ] || { echo "add failed"; exit 1; }
+[ "$(add 0 5)" = 5 ] || { echo "add with zero first operand failed"; exit 1; }
+[ "$(add 5 0)" = 5 ] || { echo "add with zero second operand failed"; exit 1; }
+[ "$(add 0 0)" = 0 ] || { echo "add of two zeros failed"; exit 1; }
+[ "$(add -2 3)" = 1 ] || { echo "add with negative first operand failed"; exit 1; }
+[ "$(add 2 -3)" = -1 ] || { echo "add with negative second operand failed"; exit 1; }
+[ "$(add -2 -3)" = -5 ] || { echo "add of two negatives failed"; exit 1; }
 echo "all tests passed"
