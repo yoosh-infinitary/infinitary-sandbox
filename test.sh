@@ -14,4 +14,14 @@ set -eu
 [ "$(add)" = 0 ] || { echo "add with no operands failed"; exit 1; }
 [ "$(mul 5)" = 0 ] || { echo "mul with a missing second operand failed"; exit 1; }
 [ "$(mul)" = 0 ] || { echo "mul with no operands failed"; exit 1; }
+[ "$(quot 7 2)" = 3 ] || { echo "quot of 7 by 2 failed"; exit 1; }
+[ "$(quot 6 3)" = 2 ] || { echo "quot of 6 by 3 failed"; exit 1; }
+[ "$(quot 1 2)" = 0 ] || { echo "quot of 1 by 2 failed"; exit 1; }
+[ "$(quot 0 5)" = 0 ] || { echo "quot with zero first operand failed"; exit 1; }
+[ "$(quot -7 2)" = -3 ] || { echo "quot with negative first operand failed"; exit 1; }
+[ "$(quot 7 -2)" = -3 ] || { echo "quot with negative second operand failed"; exit 1; }
+# Division by zero prints 0 (see calc.sh).
+[ "$(quot 7 0)" = 0 ] || { echo "quot by zero failed"; exit 1; }
+[ "$(quot 5)" = 0 ] || { echo "quot with a missing second operand failed"; exit 1; }
+[ "$(quot)" = 0 ] || { echo "quot with no operands failed"; exit 1; }
 echo "all tests passed"
